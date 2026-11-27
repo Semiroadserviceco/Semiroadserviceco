@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Semi Road Service</title>
+<meta name="description" content="Mobile semi truck repair across Colorado. Tires, air and brakes, jump starts, fuel and DEF, electrical. We come to your truck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: highway-sign hero band, then a service board, coverage strip, and a help-request form. Built like roadside signage: big condensed type, reflective amber on asphalt. */
+:root {
+  --asphalt: #1d2126;      /* hero and footer ground */
+  --asphalt-2: #2a2f36;
+  --concrete: #f3f2ee;     /* page ground */
+  --surface: #ffffff;
+  --ink: #1b1e22;
+  --muted: #5d636b;
+  --line: #d9d7d0;
+  --amber: #f2a900;        /* reflective safety amber */
+  --amber-ink: #1b1e22;    /* text on amber */
+  --sign-green: #0b5d3f;   /* interstate guide-sign green */
+  --on-dark: #f3f2ee;
+  --on-dark-muted: #b6bcc4;
+  --focus: #0b5d3f;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Barlow", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --concrete: #15181c; --surface: #1e2227; --ink: #eceae4; --muted: #a3a9b1;
+    --line: #343a42; --asphalt: #0f1215; --asphalt-2: #1b1f24; --sign-green: #2f9a6c;
+    --focus: #f2a900; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --concrete: #15181c; --surface: #1e2227; --ink: #eceae4; --muted: #a3a9b1;
+  --line: #343a42; --asphalt: #0f1215; --asphalt-2: #1b1f24; --sign-green: #2f9a6c;
+  --focus: #f2a900; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--concrete); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; text-wrap: balance; letter-spacing: 0.005em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.draft-bar { background: var(--amber); color: var(--amber-ink); font-size: 14px; font-weight: 600; }
+.draft-bar .wrap { padding-block: 8px; }
+
+/* Hero */
+.hero { background: var(--asphalt); color: var(--on-dark); position: relative; overflow: hidden; }
+.hero::after { /* lane stripe */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px;
+  background: repeating-linear-gradient(90deg, var(--amber) 0 64px, transparent 64px 112px);
+}
+.hero .wrap { padding-block: 28px 64px; display: grid; gap: 40px; }
+.brand { display: flex; align-items: center; gap: 12px; font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: 0.04em; text-transform: uppercase; }
+.brand-mark { width: 40px; height: 40px; flex: none; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+.hero h1 { font-size: clamp(48px, 8vw, 92px); font-weight: 800; text-transform: uppercase; margin-top: 12px; }
+.hero h1 span { color: var(--amber); }
+.hero .lede { margin-top: 18px; font-size: 19px; color: var(--on-dark-muted); max-width: 34em; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 22px; border-radius: 4px; border: 2px solid transparent; font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.btn-amber { background: var(--amber); color: var(--amber-ink); }
+.btn-amber:hover { filter: brightness(1.06); }
+.btn-ghost { border-color: var(--on-dark-muted); color: var(--on-dark); background: transparent; }
+.btn-ghost:hover { border-color: var(--on-dark); }
+
+/* Call card, styled like a guide sign */
+.sign { background: var(--sign-green); color: #fff; border: 3px solid #fff; outline: 3px solid var(--sign-green); border-radius: 10px; padding: 22px 24px; display: grid; gap: 6px; }
+.sign-label { font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9; }
+.sign-phone { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 5vw, 46px); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; user-select: all; }
+.sign-note { font-size: 14px; opacity: 0.85; }
+.copy-btn { justify-self: start; margin-top: 6px; background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.7); border-radius: 4px; padding: 6px 12px; font: 600 14px var(--body); cursor: pointer; }
+.copy-btn:hover { border-color: #fff; }
+
+/* Sections */
+section.block .wrap { padding-block: 72px; }
+.section-head { display: grid; gap: 10px; margin-bottom: 32px; max-width: 40em; }
+.section-head h2 { font-size: clamp(36px, 5vw, 54px); font-weight: 800; text-transform: uppercase; }
+.section-head p { color: var(--muted); }
+
+.services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.service { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 22px; display: grid; gap: 10px; align-content: start; }
+.service-icon { width: 44px; height: 44px; border-radius: 6px; background: var(--amber); color: var(--amber-ink); display: grid; place-items: center; }
+.service-icon svg { width: 26px; height: 26px; }
+.service h3 { font-size: 28px; font-weight: 700; text-transform: uppercase; }
+.service p { color: var(--muted); font-size: 16px; }
+
+/* How it works: a real sequence, so numbers are earned */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; counter-reset: step; list-style: none; padding: 0; margin: 0; }
+.steps li { border-top: 4px solid var(--ink); padding-top: 16px; display: grid; gap: 8px; }
+.steps li::before { counter-increment: step; content: "Step " counter(step); font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.steps h3 { font-size: 28px; font-weight: 700; text-transform: uppercase; }
+.steps p { color: var(--muted); }
+
+/* Coverage */
+.coverage { background: var(--asphalt-2); color: var(--on-dark); }
+.coverage .section-head p { color: var(--on-dark-muted); }
+.shields { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+.shield { width: 92px; height: 98px; }
+.shield-text { font-family: var(--display); font-weight: 700; }
+.cities { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+.city { border: 1px solid #4a515a; border-radius: 999px; padding: 4px 14px; font-size: 15px; color: var(--on-dark); }
+
+/* Form */
+.form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px; align-items: start; }
+.form-aside { display: grid; gap: 16px; }
+.form-aside ul { margin: 0; padding-left: 20px; color: var(--muted); display: grid; gap: 6px; }
+form.request { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--amber); border-radius: 6px; padding: 24px; display: grid; gap: 18px; }
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label { font-weight: 600; font-size: 15px; }
+.field .hint { font-size: 13px; color: var(--muted); }
+.field input, .field select, .field textarea { width: 100%; font: 16px var(--body); color: var(--ink); background: var(--concrete); border: 1px solid var(--line); border-radius: 4px; padding: 11px 12px; }
+.field textarea { min-height: 96px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--focus); outline: 2px solid var(--focus); outline-offset: 0; }
+.mm { font-family: var(--mono); }
+.form-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.form-actions .small { font-size: 14px; color: var(--muted); }
+.form-result { border-radius: 4px; padding: 14px 16px; background: var(--concrete); border: 1px solid var(--line); font-size: 15px; }
+.form-result strong { color: var(--sign-green); }
+
+footer { background: var(--asphalt); color: var(--on-dark-muted); font-size: 15px; }
+footer .wrap { padding-block: 32px; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; }
+footer strong { color: var(--on-dark); font-family: var(--display); font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+@media (max-width: 860px) {
+  .hero-grid, .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .services, .row { grid-template-columns: minmax(0, 1fr); }
+  section.block .wrap { padding-block: 52px; }
+  .hero .wrap { padding-block: 20px 52px; }
+  .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="draft-bar"><div class="wrap">Draft preview. The phone number, area and services are placeholders until you confirm them.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="5" fill="#f2a900"/><path d="M8 26h16V14h5l4 6v6h-2" fill="none" stroke="#1b1e22" stroke-width="2.6" stroke-linejoin="round"/><circle cx="13" cy="28" r="3" fill="#1b1e22"/><circle cx="28" cy="28" r="3" fill="#1b1e22"/></svg>
+      Semi Road Service
+    </div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Mobile heavy-duty repair · Colorado</p>
+        <h1>Broke down? <span>We come</span> to your truck.</h1>
+        <p class="lede">Roadside repair for semi trucks and trailers on Colorado highways. Tires, air and brakes, jump starts, fuel and DEF, and electrical, fixed where you're parked so you can get back on the road.</p>
+        <div class="cta-row">
+          <a class="btn btn-amber" href="#request">Request help now</a>
+          <a class="btn btn-ghost" href="#services">See services</a>
+        </div>
+      </div>
+      <div class="sign" aria-label="Call us">
+        <span class="sign-label">Call or text, 24/7</span>
+        <span class="sign-phone" id="phone">(720) 555-0142</span>
+        <span class="sign-note">Placeholder number. Have your unit number and mile marker ready.</span>
+        <button class="copy-btn" type="button" id="copyPhone">Copy number</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" style="color:var(--sign-green)">What we fix on the road</p>
+      <h2>Services</h2>
+      <p>You get an upfront quote before we roll. Every job ends with an emailed invoice your carrier can pay from.</p>
+    </div>
+    <div class="services">
+      <article class="service">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></svg></div>
+        <h3>Tire service</h3>
+        <p>Flat repair and replacement for steer, drive and trailer tires. Blowouts and roadside tire changes.</p>
+      </article>
+      <article class="service">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h6l2-4 2 8 2-4h4"/></svg></div>
+        <h3>Air &amp; brakes</h3>
+        <p>Air leaks, glad hands, air lines, brake chambers and slack adjusters.</p>
+      </article>
+      <article class="service">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5M17 7V5M8 13h3M15.5 11.5v3M14 13h3"/></svg></div>
+        <h3>Jump starts</h3>
+        <p>Dead batteries, jump starts and battery replacement, including cold-weather starts.</p>
+      </article>
+      <article class="service">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3M8 8h4"/></svg></div>
+        <h3>Fuel &amp; DEF</h3>
+        <p>Out of diesel or DEF? We bring enough to get you to the next truck stop.</p>
+      </article>
+      <article class="service">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+        <h3>Electrical</h3>
+        <p>Lights, trailer wiring, the 7-way plug, and starter or alternator problems.</p>
+      </article>
+      <article class="service">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5 2.5-2.5z"/></svg></div>
+        <h3>Light mechanical</h3>
+        <p>Belts, hoses, coolant leaks and other fixes that can be done safely at the roadside.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" style="color:var(--sign-green)">How it works</p>
+      <h2>From breakdown to back on the road</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Tell us where you are</h3><p>Call, or fill in the form with your highway and mile marker, unit number and what's wrong.</p></li>
+      <li><h3>We come to you</h3><p>You get a quote and an arrival time. We text you when we're on the way.</p></li>
+      <li><h3>Fixed and invoiced</h3><p>When the job is done, the invoice is emailed to you and your carrier automatically, with your PO number on it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block coverage">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Where we work</p>
+      <h2>Colorado highways</h2>
+      <p>Placeholder area. Tell us your real coverage and we'll update this.</p>
+    </div>
+    <div class="shields" aria-label="Interstates covered: I-25, I-70, I-76">
+      <svg class="shield" viewBox="0 0 92 98" role="img" aria-label="Interstate 25"><path d="M6 6c14 6 26 6 40 0 14 6 26 6 40 0 6 34 2 66-40 86C4 72 0 40 6 6z" fill="#1f4fa3" stroke="#fff" stroke-width="3"/><path d="M8 10c13 5 25 5 38 0 13 5 25 5 38 0l1 16H7z" fill="#c8202f"/><text x="46" y="23" text-anchor="middle" fill="#fff" font-size="11" class="shield-text">INTERSTATE</text><text x="46" y="68" text-anchor="middle" fill="#fff" font-size="40" class="shield-text">25</text></svg>
+      <svg class="shield" viewBox="0 0 92 98" role="img" aria-label="Interstate 70"><path d="M6 6c14 6 26 6 40 0 14 6 26 6 40 0 6 34 2 66-40 86C4 72 0 40 6 6z" fill="#1f4fa3" stroke="#fff" stroke-width="3"/><path d="M8 10c13 5 25 5 38 0 13 5 25 5 38 0l1 16H7z" fill="#c8202f"/><text x="46" y="23" text-anchor="middle" fill="#fff" font-size="11" class="shield-text">INTERSTATE</text><text x="46" y="68" text-anchor="middle" fill="#fff" font-size="40" class="shield-text">70</text></svg>
+      <svg class="shield" viewBox="0 0 92 98" role="img" aria-label="Interstate 76"><path d="M6 6c14 6 26 6 40 0 14 6 26 6 40 0 6 34 2 66-40 86C4 72 0 40 6 6z" fill="#1f4fa3" stroke="#fff" stroke-width="3"/><path d="M8 10c13 5 25 5 38 0 13 5 25 5 38 0l1 16H7z" fill="#c8202f"/><text x="46" y="23" text-anchor="middle" fill="#fff" font-size="11" class="shield-text">INTERSTATE</text><text x="46" y="68" text-anchor="middle" fill="#fff" font-size="40" class="shield-text">76</text></svg>
+    </div>
+    <div class="cities">
+      <span class="city">Denver metro</span><span class="city">Aurora</span><span class="city">Commerce City</span><span class="city">Brighton</span><span class="city">Castle Rock</span><span class="city">Fort Collins</span><span class="city">Colorado Springs</span>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="request">
+  <div class="wrap form-grid">
+    <div class="form-aside">
+      <p class="eyebrow" style="color:var(--sign-green)">Request help</p>
+      <h2 style="font-size:clamp(36px,5vw,54px);font-weight:800;text-transform:uppercase">Tell us where you're stuck</h2>
+      <p style="color:var(--muted)">For the fastest help, call. The form works too, and we'll call you back.</p>
+      <ul>
+        <li>Pull off safely and turn on your hazards.</li>
+        <li>Note the highway, direction and nearest mile marker.</li>
+        <li>Add a billing email so the invoice reaches your carrier.</li>
+      </ul>
+    </div>
+
+    <form class="request" id="requestForm" novalidate>
+      <div class="row">
+        <div class="field"><label for="f-name">Driver name</label><input id="f-name" name="name" autocomplete="name" value="Mike R."></div>
+        <div class="field"><label for="f-phone">Driver phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" value="(303) 555-0187"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="f-company">Company / carrier</label><input id="f-company" name="company" value="Example Freight LLC"></div>
+        <div class="field"><label for="f-unit">Truck unit number</label><input id="f-unit" name="unit" class="mm" value="T-214"></div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="f-hwy">Highway and direction</label>
+          <select id="f-hwy" name="highway">
+            <option>I-25 Northbound</option><option>I-25 Southbound</option>
+            <option selected>I-70 Eastbound</option><option>I-70 Westbound</option>
+            <option>I-76 Eastbound</option><option>I-76 Westbound</option>
+            <option>Other road or truck stop</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-mm">Mile marker or exit</label><input id="f-mm" name="mile" class="mm" value="MM 289"><span class="hint">Or describe the place, like "Pilot at exit 285".</span></div>
+      </div>
+      <div class="field">
+        <label for="f-problem">What's wrong?</label>
+        <select id="f-problem" name="problem">
+          <option>Tire / blowout</option><option selected>Air leak / brakes</option><option>Won't start / battery</option>
+          <option>Out of fuel or DEF</option><option>Lights / electrical</option><option>Something else</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-details">Details</label><textarea id="f-details" name="details">Air leak on the trailer, hissing near the rear axle. Tractor is fine.</textarea></div>
+      <div class="row">
+        <div class="field"><label for="f-email">Billing email for invoice</label><input id="f-email" name="email" type="email" autocomplete="email" value="billing@examplefreight.com"><span class="hint">The invoice goes here when the job is done.</span></div>
+        <div class="field"><label for="f-po">PO number (optional)</label><input id="f-po" name="po" class="mm" value="PO-55821"></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-amber" type="submit">Send request</button>
+        <span class="small">Example details filled in for the preview.</span>
+      </div>
+      <div class="form-result" id="formResult" hidden></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Semi Road Service</strong><br>Mobile semi truck repair · Colorado</div>
+    <div>semiroadserviceco.com<br>Call or text (720) 555-0142 (placeholder)</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copyPhone');
+  var phone = document.getElementById('phone');
+  btn.addEventListener('click', function () {
+    var text = phone.textContent.trim();
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy number'; }, 1800); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(phone);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected, press copy';
+    };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+
+  var form = document.getElementById('requestForm');
+  var out = document.getElementById('formResult');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var missing = [];
+    if (!f.phone.value.trim()) missing.push('driver phone');
+    if (!f.mile.value.trim()) missing.push('mile marker or place');
+    out.hidden = false;
+    if (missing.length) {
+      out.innerHTML = 'Please add your ' + missing.join(' and ') + ' so we can find you.';
+      return;
+    }
+    out.innerHTML = '<strong>Preview only, nothing was sent.</strong> On the live site this request for unit ' +
+      escapeHtml(f.unit.value || '(no unit)') + ' at ' + escapeHtml(f.highway.value) + ', ' + escapeHtml(f.mile.value) +
+      ' will go to your job list and text you right away.';
+  });
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+})();
+</script>
+</body>
+</html>
