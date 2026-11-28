@@ -265,42 +265,43 @@ footer strong { color: var(--on-dark); font-family: var(--display); font-size: 2
       </ul>
     </div>
 
-    <form class="request" id="requestForm" novalidate>
+    <form class="request" id="requestForm" novalidate style="position:relative">
       <div class="row">
-        <div class="field"><label for="f-name">Driver name</label><input id="f-name" name="name" autocomplete="name" value="Mike R."></div>
-        <div class="field"><label for="f-phone">Driver phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" value="(303) 555-0187"></div>
+        <div class="field"><label for="f-name">Driver name</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name"></div>
+        <div class="field"><label for="f-phone">Driver phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(303) 555-0100" required></div>
       </div>
       <div class="row">
-        <div class="field"><label for="f-company">Company / carrier</label><input id="f-company" name="company" value="Example Freight LLC"></div>
-        <div class="field"><label for="f-unit">Truck unit number</label><input id="f-unit" name="unit" class="mm" value="T-214"></div>
+        <div class="field"><label for="f-company">Company / carrier</label><input id="f-company" name="company" placeholder="Company name"></div>
+        <div class="field"><label for="f-unit">Truck unit number</label><input id="f-unit" name="unit" class="mm" placeholder="e.g. T-214"></div>
       </div>
       <div class="row">
         <div class="field">
           <label for="f-hwy">Highway and direction</label>
           <select id="f-hwy" name="highway">
             <option>I-25 Northbound</option><option>I-25 Southbound</option>
-            <option selected>I-70 Eastbound</option><option>I-70 Westbound</option>
+            <option>I-70 Eastbound</option><option>I-70 Westbound</option>
             <option>I-76 Eastbound</option><option>I-76 Westbound</option>
             <option>Other road or truck stop</option>
           </select>
         </div>
-        <div class="field"><label for="f-mm">Mile marker or exit</label><input id="f-mm" name="mile" class="mm" value="MM 289"><span class="hint">Or describe the place, like "Pilot at exit 285".</span></div>
+        <div class="field"><label for="f-mm">Mile marker or exit</label><input id="f-mm" name="mile" class="mm" placeholder="e.g. MM 289" required><span class="hint">Or describe the place, like "Pilot at exit 285".</span></div>
       </div>
       <div class="field">
         <label for="f-problem">What's wrong?</label>
         <select id="f-problem" name="problem">
-          <option>Tire / blowout</option><option selected>Air leak / brakes</option><option>Won't start / battery</option>
+          <option>Tire / blowout</option><option>Air leak / brakes</option><option>Won't start / battery</option>
           <option>Out of fuel or DEF</option><option>Lights / electrical</option><option>Something else</option>
         </select>
       </div>
-      <div class="field"><label for="f-details">Details</label><textarea id="f-details" name="details">Air leak on the trailer, hissing near the rear axle. Tractor is fine.</textarea></div>
+      <div class="field"><label for="f-details">Details</label><textarea id="f-details" name="details" placeholder="What happened? Trailer or tractor? Anything we should bring?"></textarea></div>
       <div class="row">
-        <div class="field"><label for="f-email">Billing email for invoice</label><input id="f-email" name="email" type="email" autocomplete="email" value="billing@examplefreight.com"><span class="hint">The invoice goes here when the job is done.</span></div>
-        <div class="field"><label for="f-po">PO number (optional)</label><input id="f-po" name="po" class="mm" value="PO-55821"></div>
+        <div class="field"><label for="f-email">Billing email for invoice</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="billing@yourcompany.com"><span class="hint">The invoice goes here when the job is done.</span></div>
+        <div class="field"><label for="f-po">PO number (optional)</label><input id="f-po" name="po" class="mm" placeholder="Optional"></div>
       </div>
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-website">Leave this empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="form-actions">
         <button class="btn btn-amber" type="submit">Send request</button>
-        <span class="small">Example details filled in for the preview.</span>
+        <span class="small">We usually call you back within minutes.</span>
       </div>
       <div class="form-result" id="formResult" hidden></div>
     </form>
@@ -314,6 +315,7 @@ footer strong { color: var(--on-dark); font-family: var(--display); font-size: 2
   </div>
 </footer>
 
+<script src="config.js"></script>
 <script>
 (function () {
   var btn = document.getElementById('copyPhone');
@@ -331,20 +333,38 @@ footer strong { color: var(--on-dark); font-family: var(--display); font-size: 2
 
   var form = document.getElementById('requestForm');
   var out = document.getElementById('formResult');
-  form.addEventListener('submit', function (e) {
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
     var f = form.elements;
     var missing = [];
     if (!f.phone.value.trim()) missing.push('driver phone');
     if (!f.mile.value.trim()) missing.push('mile marker or place');
     out.hidden = false;
-    if (missing.length) {
-      out.innerHTML = 'Please add your ' + missing.join(' and ') + ' so we can find you.';
+    if (missing.length) { out.textContent = 'Please add your ' + missing.join(' and ') + ' so we can find you.'; return; }
+    var cfg = window.SRS_CONFIG || {};
+    if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+      out.innerHTML = '<strong>The online form isn\'t switched on yet.</strong> Please call or text ' + escapeHtml(document.getElementById('phone').textContent) + ' for help.';
       return;
     }
-    out.innerHTML = '<strong>Preview only, nothing was sent.</strong> On the live site this request for unit ' +
-      escapeHtml(f.unit.value || '(no unit)') + ' at ' + escapeHtml(f.highway.value) + ', ' + escapeHtml(f.mile.value) +
-      ' will go to your job list and text you right away.';
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    var data = {};
+    ['name','phone','company','unit','highway','mile','problem','details','email','po','website'].forEach(function (k) { data[k] = f[k] ? f[k].value : ''; });
+    try {
+      var res = await fetch(cfg.supabaseUrl + '/functions/v1/submit-request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': cfg.supabaseAnonKey, 'Authorization': 'Bearer ' + cfg.supabaseAnonKey },
+        body: JSON.stringify(data)
+      });
+      var body = await res.json().catch(function () { return {}; });
+      if (!res.ok || body.error) throw new Error(body.error || 'Something went wrong.');
+      form.reset();
+      out.innerHTML = '<strong>Request received' + (body.id ? ' (job #' + body.id + ')' : '') + '.</strong> We\'ll call you at the number you gave. If it\'s urgent, call us too.';
+    } catch (err) {
+      out.innerHTML = escapeHtml(err.message) + ' Please call or text ' + escapeHtml(document.getElementById('phone').textContent) + '.';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Send request';
+    }
   });
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 })();

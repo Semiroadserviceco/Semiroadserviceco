@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Jobs · Semi Road Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --asphalt: #1d2126; --concrete: #f3f2ee; --surface: #ffffff; --ink: #1b1e22; --muted: #5d636b;
+  --line: #d9d7d0; --amber: #f2a900; --amber-ink: #1b1e22; --green: #0b5d3f; --red: #b3261e; --blue: #1f4fa3;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --concrete: #15181c; --surface: #1e2227; --ink: #eceae4; --muted: #a3a9b1; --line: #343a42;
+          --asphalt: #0f1215; --green: #2f9a6c; --red: #ef6b62; --blue: #7aa7f0; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--concrete); color: var(--ink); font: 16px/1.5 var(--body); }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.05; text-transform: uppercase; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { background: var(--asphalt); color: #f3f2ee; border-bottom: 6px solid var(--amber); padding-top: env(safe-area-inset-top, 0px); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; flex-wrap: wrap; }
+header h1 { font-size: 26px; letter-spacing: 0.04em; }
+header .who { font-size: 14px; color: #b6bcc4; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+main .wrap { padding-block: 24px 64px; display: grid; gap: 16px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 4px; border: 2px solid transparent; font: 700 18px var(--display); letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; text-decoration: none; }
+.btn-amber { background: var(--amber); color: var(--amber-ink); }
+.btn-line { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-line:hover { border-color: var(--ink); }
+.btn-small { min-height: 36px; font-size: 16px; padding: 0 12px; }
+header .btn-line { color: #f3f2ee; border-color: #4a515a; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.notice { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--amber); border-radius: 6px; padding: 16px 18px; }
+.notice.error { border-left-color: var(--red); }
+.notice.ok { border-left-color: var(--green); }
+label { font-weight: 600; font-size: 15px; display: grid; gap: 6px; }
+input, select, textarea { width: 100%; font: 16px var(--body); color: var(--ink); background: var(--concrete); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 14px; font: 600 15px var(--body); cursor: pointer; }
+.tab[aria-pressed="true"] { background: var(--ink); color: var(--concrete); border-color: var(--ink); }
+.job-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.job-head h3 { font-size: 24px; }
+.pill { display: inline-block; font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 999px; border: 1px solid currentColor; }
+.pill.new { color: var(--red); } .pill.on_the_way { color: var(--blue); } .pill.done { color: var(--green); } .pill.cancelled { color: var(--muted); }
+dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 16px; }
+dt { font-size: 13px; color: var(--muted); }
+dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.mono { font-family: var(--mono); }
+.details { color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.invoice { border-top: 1px dashed var(--line); padding-top: 14px; display: grid; gap: 12px; }
+.lines { display: grid; gap: 8px; }
+.line { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1.2fr) auto auto; gap: 8px; align-items: center; }
+.line .tax { display: flex; gap: 6px; align-items: center; font-weight: 500; font-size: 14px; white-space: nowrap; }
+.line .tax input { width: auto; }
+.remove { background: none; border: 0; color: var(--muted); font-size: 22px; cursor: pointer; padding: 0 6px; }
+.totals { display: grid; justify-content: end; gap: 2px; text-align: right; font-variant-numeric: tabular-nums; }
+.totals .grand { font: 800 26px var(--display); }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.empty { text-align: center; color: var(--muted); padding: 32px 16px; }
+@media (max-width: 640px) {
+  .line { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .line .desc { grid-column: 1 / -1; }
+  .row2 { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Semi Road Service · Jobs</h1>
+    <div class="who" id="who" hidden><span id="whoEmail"></span><button class="btn btn-line btn-small" id="signOut" type="button">Sign out</button></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="notice error" id="notConfigured" hidden>
+      <b>Not connected yet.</b> Fill in <span class="mono">config.js</span> with your Supabase project details (see SETUP.md). Until then this page can't load jobs.
+    </div>
+
+    <section class="card" id="signIn" hidden>
+      <h2 style="font-size:30px">Sign in</h2>
+      <p style="margin:0;color:var(--muted)">Enter your owner email. We'll email you a sign-in link, so there's no password to remember.</p>
+      <form id="signInForm" class="row2">
+        <label>Email<input id="signInEmail" type="email" autocomplete="email" required></label>
+        <div style="display:flex;align-items:end"><button class="btn btn-amber" type="submit">Email me a link</button></div>
+      </form>
+      <div id="signInMsg" class="notice" hidden></div>
+    </section>
+
+    <section id="jobsView" hidden style="display:grid;gap:16px">
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="Show jobs">
+          <button class="tab" data-filter="open" aria-pressed="true" type="button">Open</button>
+          <button class="tab" data-filter="done" aria-pressed="false" type="button">Done</button>
+          <button class="tab" data-filter="all" aria-pressed="false" type="button">All</button>
+        </div>
+        <button class="btn btn-line btn-small" id="refresh" type="button">Refresh</button>
+      </div>
+      <div id="flash" class="notice" hidden></div>
+      <div id="jobs" style="display:grid;gap:16px"></div>
+    </section>
+  </div>
+</main>
+
+<template id="lineTpl">
+  <div class="line">
+    <input class="desc" aria-label="Description" placeholder="Description">
+    <input class="qty" aria-label="Quantity" type="number" min="0" step="0.25" value="1">
+    <input class="price" aria-label="Price each" type="number" min="0" step="0.01" placeholder="Price">
+    <label class="tax"><input class="taxable" type="checkbox"> Part (taxed)</label>
+    <button class="remove" type="button" aria-label="Remove line">×</button>
+  </div>
+</template>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function () {
+  var cfg = window.SRS_CONFIG || {};
+  var $ = function (id) { return document.getElementById(id); };
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase) { $('notConfigured').hidden = false; return; }
+
+  var sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+  var filter = 'open';
+  var jobs = [];
+  var openInvoice = null;
+  var STATUS = { new: 'New', on_the_way: 'On the way', done: 'Done', cancelled: 'Cancelled' };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function money(n) { return '$' + (Math.round(n * 100) / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function when(iso) { return new Date(iso).toLocaleString('en-US', { timeZone: 'America/Denver', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function flash(msg, kind) { var f = $('flash'); f.className = 'notice ' + (kind || ''); f.textContent = msg; f.hidden = !msg; }
+
+  async function showSession() {
+    var res = await sb.auth.getSession();
+    var session = res.data.session;
+    $('signIn').hidden = !!session;
+    $('jobsView').hidden = !session;
+    $('who').hidden = !session;
+    if (session) { $('whoEmail').textContent = session.user.email; load(); }
+  }
+
+  $('signInForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var msg = $('signInMsg');
+    var email = $('signInEmail').value.trim();
+    var r = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true } });
+    msg.hidden = false;
+    msg.className = 'notice ' + (r.error ? 'error' : 'ok');
+    msg.textContent = r.error ? ('Could not send the link: ' + r.error.message) : ('Check ' + email + ' for a sign-in link, then open it on this device.');
+  });
+  $('signOut').addEventListener('click', async function () { await sb.auth.signOut(); showSession(); });
+  sb.auth.onAuthStateChange(function () { showSession(); });
+
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      filter = t.dataset.filter;
+      document.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+      render();
+    });
+  });
+  $('refresh').addEventListener('click', load);
+  setInterval(function () { if (!openInvoice && !$('jobsView').hidden) load(); }, 60000);
+
+  async function load() {
+    var r = await sb.from('jobs').select('*').order('created_at', { ascending: false }).limit(200);
+    if (r.error) { flash('Could not load jobs: ' + r.error.message, 'error'); return; }
+    jobs = r.data || [];
+    if (!jobs.length) flash('No jobs yet. If you expected some, check that your email is in the owners table (SETUP.md, step 2).', '');
+    else if ($('flash').className.indexOf('error') !== -1) flash('');
+    render();
+  }
+
+  function visible() {
+    return jobs.filter(function (j) {
+      if (filter === 'open') return j.status === 'new' || j.status === 'on_the_way';
+      if (filter === 'done') return j.status === 'done' || j.status === 'cancelled';
+      return true;
+    });
+  }
+
+  function render() {
+    var list = visible();
+    var box = $('jobs');
+    if (!list.length) { box.innerHTML = '<div class="card empty">' + (filter === 'open' ? 'No open jobs right now. New requests from the website show up here.' : 'Nothing here yet.') + '</div>'; return; }
+    box.innerHTML = list.map(function (j) {
+      var facts = [
+        ['Driver', j.driver_name], ['Phone', j.driver_phone], ['Company', j.company], ['Unit', j.unit_number],
+        ['Highway', j.highway], ['Location', j.location], ['Billing email', j.billing_email], ['PO', j.po_number]
+      ].filter(function (f) { return f[1]; });
+      var inv = j.invoice_number ? '<p style="margin:0">Invoice <b class="mono">' + esc(j.invoice_number) + '</b> · ' + money(Number(j.invoice_total || 0)) + (j.invoice_sent_at ? ' · emailed ' + esc(when(j.invoice_sent_at)) : ' · <b>not emailed</b>') + '</p>' : '';
+      var acts = [];
+      if (j.status === 'new') acts.push('<button class="btn btn-line btn-small" data-act="on_the_way" data-id="' + j.id + '" type="button">On the way</button>');
+      if (j.status !== 'cancelled') acts.push('<button class="btn btn-amber btn-small" data-act="invoice" data-id="' + j.id + '" type="button">' + (j.invoice_number ? 'Edit / resend invoice' : 'Job done: send invoice') + '</button>');
+      if (j.status === 'new' || j.status === 'on_the_way') acts.push('<button class="btn btn-line btn-small" data-act="cancelled" data-id="' + j.id + '" type="button">Cancel job</button>');
+      return '<article class="card" id="job-' + j.id + '">' +
+        '<div class="job-head"><h3>#' + j.id + ' · ' + esc(j.problem || 'Help request') + '</h3><span><span class="pill ' + j.status + '">' + STATUS[j.status] + '</span> <span style="color:var(--muted);font-size:14px">' + esc(when(j.created_at)) + '</span></span></div>' +
+        '<dl>' + facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
+        (j.details ? '<p class="details" style="margin:0">' + esc(j.details) + '</p>' : '') + inv +
+        '<div class="actions">' + acts.join('') + '</div>' +
+        '<div class="invoice" id="inv-' + j.id + '" hidden></div>' +
+        '</article>';
+    }).join('');
+    if (openInvoice) { var j = jobs.find(function (x) { return x.id === openInvoice; }); if (j) showInvoice(j); }
+  }
+
+  $('jobs').addEventListener('click', async function (e) {
+    var b = e.target.closest('button[data-act]');
+    if (!b) return;
+    var id = Number(b.dataset.id);
+    var job = jobs.find(function (j) { return j.id === id; });
+    if (b.dataset.act === 'invoice') { openInvoice = openInvoice === id ? null : id; render(); return; }
+    if (b.dataset.act === 'cancelled' && b.dataset.confirm !== 'yes') { b.dataset.confirm = 'yes'; b.textContent = 'Tap again to cancel'; return; }
+    b.disabled = true;
+    var r = await sb.from('jobs').update({ status: b.dataset.act }).eq('id', id);
+    if (r.error) flash('Could not update job #' + id + ': ' + r.error.message, 'error');
+    else { job.status = b.dataset.act; flash(''); render(); }
+  });
+
+  function defaultLines() {
+    var rate = store('srs_hourly') || '';
+    var callout = store('srs_callout') || '';
+    return [
+      { description: 'Service call (road call fee)', qty: 1, unit_price: callout, taxable: false },
+      { description: 'Labor (hours)', qty: 1, unit_price: rate, taxable: false },
+      { description: '', qty: 1, unit_price: '', taxable: true }
+    ];
+  }
+
+  function showInvoice(job) {
+    var box = $('inv-' + job.id);
+    box.hidden = false;
+    var lines = (job.invoice_lines && job.invoice_lines.length) ? job.invoice_lines : defaultLines();
+    box.innerHTML =
+      '<h3 style="font-size:22px">Invoice for job #' + job.id + '</h3>' +
+      (job.billing_email ? '<p style="margin:0">It will be emailed to <b>' + esc(job.billing_email) + '</b>, with a copy to you.</p>' : '<p class="notice error" style="margin:0">This job has no billing email. Add it below so the invoice can be sent.</p>') +
+      '<label>Billing email<input class="bill-email" type="email" value="' + esc(job.billing_email || '') + '"></label>' +
+      '<div class="lines"></div>' +
+      '<div class="actions"><button class="btn btn-line btn-small add-line" type="button">Add line</button></div>' +
+      '<div class="row2"><label>Sales tax on parts (%)<input class="tax-rate" type="number" min="0" max="20" step="0.01" value="' + esc(job.tax_rate || store('srs_tax') || '') + '"></label>' +
+      '<label>Note on invoice (optional)<input class="notes" value="' + esc(job.owner_notes || '') + '" placeholder="e.g. Replaced trailer air line, tested OK"></label></div>' +
+      '<div class="totals"><span class="sub"></span><span class="taxv"></span><span class="grand"></span></div>' +
+      '<div class="actions"><button class="btn btn-amber send" type="button">Mark done &amp; email invoice</button><button class="btn btn-line close" type="button">Close</button></div>' +
+      '<div class="notice msg" hidden></div>';
+    var linesBox = box.querySelector('.lines');
+    lines.forEach(function (l) { addLine(linesBox, l); });
+    box.querySelector('.add-line').onclick = function () { addLine(linesBox, { description: '', qty: 1, unit_price: '', taxable: true }); recalc(box); };
+    box.querySelector('.close').onclick = function () { openInvoice = null; render(); };
+    box.addEventListener('input', function () { recalc(box); });
+    box.addEventListener('click', function (e) { if (e.target.classList.contains('remove')) { e.target.closest('.line').remove(); recalc(box); } });
+    box.querySelector('.send').onclick = function () { send(job, box); };
+    recalc(box);
+  }
+
+  function addLine(container, l) {
+    var node = document.getElementById('lineTpl').content.firstElementChild.cloneNode(true);
+    node.querySelector('.desc').value = l.description || '';
+    node.querySelector('.qty').value = l.qty == null ? 1 : l.qty;
+    node.querySelector('.price').value = l.unit_price == null ? '' : l.unit_price;
+    node.querySelector('.taxable').checked = !!l.taxable;
+    container.appendChild(node);
+  }
+
+  function readLines(box) {
+    return Array.prototype.map.call(box.querySelectorAll('.line'), function (n) {
+      return { description: n.querySelector('.desc').value.trim(), qty: Number(n.querySelector('.qty').value) || 0, unit_price: Number(n.querySelector('.price').value) || 0, taxable: n.querySelector('.taxable').checked };
+    }).filter(function (l) { return l.description && l.qty > 0; });
+  }
+
+  function recalc(box) {
+    var lines = readLines(box);
+    var rate = Math.min(Math.max(Number(box.querySelector('.tax-rate').value) || 0, 0), 20);
+    var sub = lines.reduce(function (s, l) { return s + l.qty * l.unit_price; }, 0);
+    var taxable = lines.filter(function (l) { return l.taxable; }).reduce(function (s, l) { return s + l.qty * l.unit_price; }, 0);
+    var tax = Math.round(taxable * rate) / 100;
+    box.querySelector('.sub').textContent = 'Subtotal ' + money(sub);
+    box.querySelector('.taxv').textContent = tax ? ('Tax ' + rate + '% on parts ' + money(tax)) : '';
+    box.querySelector('.grand').textContent = 'Total ' + money(sub + tax);
+  }
+
+  async function send(job, box) {
+    var msg = box.querySelector('.msg');
+    var btn = box.querySelector('.send');
+    var email = box.querySelector('.bill-email').value.trim().toLowerCase();
+    var lines = readLines(box);
+    msg.hidden = false;
+    if (!lines.length) { msg.className = 'notice msg error'; msg.textContent = 'Add at least one line with a description and price.'; return; }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    if (email !== (job.billing_email || '')) {
+      var u = await sb.from('jobs').update({ billing_email: email || null }).eq('id', job.id);
+      if (u.error) { msg.className = 'notice msg error'; msg.textContent = 'Could not save the billing email: ' + u.error.message; btn.disabled = false; btn.textContent = 'Mark done & email invoice'; return; }
+      job.billing_email = email;
+    }
+    var rate = box.querySelector('.tax-rate').value;
+    store('srs_tax', rate || '');
+    lines.forEach(function (l) { if (/^labor/i.test(l.description)) store('srs_hourly', String(l.unit_price)); if (/^service call/i.test(l.description)) store('srs_callout', String(l.unit_price)); });
+    var r = await sb.functions.invoke('send-invoice', { body: { job_id: job.id, lines: lines, tax_rate: Number(rate) || 0, notes: box.querySelector('.notes').value } });
+    btn.disabled = false; btn.textContent = 'Mark done & email invoice';
+    var data = r.data || {};
+    if (r.error && !data.error) {
+      try { data = await r.error.context.json(); } catch (e) { data = { error: r.error.message }; }
+    }
+    if (data.error) { msg.className = 'notice msg error'; msg.textContent = data.error; load(); return; }
+    openInvoice = null;
+    flash(data.emailed ? ('Invoice ' + data.invoice_number + ' for ' + money(data.total) + ' was emailed to ' + data.to + '.') : (data.message || 'Saved.'), data.emailed ? 'ok' : '');
+    load();
+  }
+
+  showSession();
+})();
+</script>
+</body>
+</html>
