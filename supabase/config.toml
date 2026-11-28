@@ -1,0 +1,8 @@
+# Supabase settings for Semi Road Service.
+project_id = "semi-road-service"
+
+[functions.submit-request]
+verify_jwt = true
+
+[functions.send-invoice]
+verify_jwt = true
