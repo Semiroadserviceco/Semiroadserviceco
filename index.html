@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Semi Road Service</title>
-<meta name="description" content="Mobile semi truck repair across Colorado. Tires, air and brakes, jump starts, fuel and DEF, electrical. We come to your truck.">
+<title>Mobile Semi Truck Repair in Denver &amp; Colorado, 24/7 | Semi Road Service</title>
+<meta name="description" content="24/7 mobile semi truck and trailer repair on I-25, I-70 and I-76 around Denver. Roadside tire service, air and brakes, jump starts, fuel and DEF, electrical. Call or text and we come to your truck.">
+<link rel="canonical" href="https://semiroadserviceco.com/">
+<meta name="theme-color" content="#1d2126">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semi Road Service">
+<meta property="og:title" content="Mobile Semi Truck Repair in Colorado, 24/7">
+<meta property="og:description" content="Broke down? We come to your truck. Tires, air and brakes, jump starts, fuel and DEF, electrical.">
+<meta property="og:url" content="https://semiroadserviceco.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -82,6 +90,21 @@ a { color: inherit; }
 .sign-note { font-size: 14px; opacity: 0.85; }
 .copy-btn { justify-self: start; margin-top: 6px; background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.7); border-radius: 4px; padding: 6px 12px; font: 600 14px var(--body); cursor: pointer; }
 .copy-btn:hover { border-color: #fff; }
+a.copy-btn { text-decoration: none; display: inline-block; }
+.sign-phone { color: #fff; text-decoration: none; }
+.sign-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Sticky call bar on phones: one tap from anywhere on the page */
+.callbar { display: none; }
+@media (max-width: 860px) {
+  .callbar { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    padding: 8px max(12px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    background: var(--asphalt); border-top: 3px solid var(--amber); }
+  .callbar .btn { width: 100%; min-height: 48px; font-size: 19px; }
+  body { padding-bottom: 72px; }
+}
+.loc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.loc-btn { background: transparent; color: var(--ink); border: 2px solid var(--sign-green); border-radius: 4px; padding: 8px 14px; font: 600 15px var(--body); cursor: pointer; }
+.loc-status { font-size: 14px; color: var(--muted); }
 
 /* Sections */
 section.block .wrap { padding-block: 72px; }
@@ -170,9 +193,9 @@ footer strong { color: var(--on-dark); font-family: var(--display); font-size: 2
       </div>
       <div class="sign" aria-label="Call us">
         <span class="sign-label">Call or text, 24/7</span>
-        <span class="sign-phone" id="phone">(720) 555-0142</span>
+        <a class="sign-phone" id="phone" href="tel:+17205550142">(720) 555-0142</a>
         <span class="sign-note">Placeholder number. Have your unit number and mile marker ready.</span>
-        <button class="copy-btn" type="button" id="copyPhone">Copy number</button>
+        <div class="sign-actions"><a class="copy-btn" href="sms:+17205550142">Text a photo of the problem</a><button class="copy-btn" type="button" id="copyPhone">Copy number</button></div>
       </div>
     </div>
   </div>
@@ -267,50 +290,59 @@ footer strong { color: var(--on-dark); font-family: var(--display); font-size: 2
 
     <form class="request" id="requestForm" novalidate>
       <div class="row">
-        <div class="field"><label for="f-name">Driver name</label><input id="f-name" name="name" autocomplete="name" value="Mike R."></div>
-        <div class="field"><label for="f-phone">Driver phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" value="(303) 555-0187"></div>
+        <div class="field"><label for="f-name">Driver name</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name"></div>
+        <div class="field"><label for="f-phone">Driver phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you"></div>
       </div>
       <div class="row">
-        <div class="field"><label for="f-company">Company / carrier</label><input id="f-company" name="company" value="Example Freight LLC"></div>
-        <div class="field"><label for="f-unit">Truck unit number</label><input id="f-unit" name="unit" class="mm" value="T-214"></div>
+        <div class="field"><label for="f-company">Company / carrier</label><input id="f-company" name="company" placeholder="Carrier name"></div>
+        <div class="field"><label for="f-unit">Truck unit number</label><input id="f-unit" name="unit" class="mm" placeholder="e.g. T-214"></div>
       </div>
       <div class="row">
         <div class="field">
           <label for="f-hwy">Highway and direction</label>
           <select id="f-hwy" name="highway">
             <option>I-25 Northbound</option><option>I-25 Southbound</option>
-            <option selected>I-70 Eastbound</option><option>I-70 Westbound</option>
+            <option>I-70 Eastbound</option><option>I-70 Westbound</option>
             <option>I-76 Eastbound</option><option>I-76 Westbound</option>
             <option>Other road or truck stop</option>
           </select>
         </div>
-        <div class="field"><label for="f-mm">Mile marker or exit</label><input id="f-mm" name="mile" class="mm" value="MM 289"><span class="hint">Or describe the place, like "Pilot at exit 285".</span></div>
+        <div class="field"><label for="f-mm">Mile marker or exit</label><input id="f-mm" name="mile" class="mm" placeholder="e.g. MM 289"><span class="hint">Or describe the place, like "Pilot at exit 285".</span></div>
+      </div>
+      <div class="field">
+        <div class="loc-row"><button class="loc-btn" type="button" id="useLoc">Use my location</button><span class="loc-status" id="locStatus" aria-live="polite">Don't know the mile marker? Share your GPS spot.</span></div>
+        <input type="hidden" name="gps" id="f-gps">
       </div>
       <div class="field">
         <label for="f-problem">What's wrong?</label>
         <select id="f-problem" name="problem">
-          <option>Tire / blowout</option><option selected>Air leak / brakes</option><option>Won't start / battery</option>
+          <option>Tire / blowout</option><option>Air leak / brakes</option><option>Won't start / battery</option>
           <option>Out of fuel or DEF</option><option>Lights / electrical</option><option>Something else</option>
         </select>
       </div>
-      <div class="field"><label for="f-details">Details</label><textarea id="f-details" name="details">Air leak on the trailer, hissing near the rear axle. Tractor is fine.</textarea></div>
+      <div class="field"><label for="f-details">Details</label><textarea id="f-details" name="details" placeholder="e.g. Air leak on the trailer, hissing near the rear axle."></textarea></div>
       <div class="row">
-        <div class="field"><label for="f-email">Billing email for invoice</label><input id="f-email" name="email" type="email" autocomplete="email" value="billing@examplefreight.com"><span class="hint">The invoice goes here when the job is done.</span></div>
-        <div class="field"><label for="f-po">PO number (optional)</label><input id="f-po" name="po" class="mm" value="PO-55821"></div>
+        <div class="field"><label for="f-email">Billing email for invoice</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="billing@yourcarrier.com"><span class="hint">The invoice goes here when the job is done.</span></div>
+        <div class="field"><label for="f-po">PO number (optional)</label><input id="f-po" name="po" class="mm"></div>
       </div>
       <div class="form-actions">
         <button class="btn btn-amber" type="submit">Send request</button>
-        <span class="small">Example details filled in for the preview.</span>
+        <span class="small">Calling is fastest. We call you back after a form request.</span>
       </div>
       <div class="form-result" id="formResult" hidden></div>
     </form>
   </div>
 </section>
 
+<div class="callbar" aria-label="Quick contact">
+  <a class="btn btn-amber" href="tel:+17205550142">Call now</a>
+  <a class="btn btn-ghost" href="sms:+17205550142">Text us</a>
+</div>
+
 <footer>
   <div class="wrap">
     <div><strong>Semi Road Service</strong><br>Mobile semi truck repair · Colorado</div>
-    <div>semiroadserviceco.com<br>Call or text (720) 555-0142 (placeholder)</div>
+    <div>semiroadserviceco.com<br>Call or text <a href="tel:+17205550142">(720) 555-0142</a> (placeholder)</div>
   </div>
 </footer>
 
@@ -331,6 +363,23 @@ footer strong { color: var(--on-dark); font-family: var(--display); font-size: 2
 
   var form = document.getElementById('requestForm');
   var out = document.getElementById('formResult');
+  var locBtn = document.getElementById('useLoc');
+  var locStatus = document.getElementById('locStatus');
+  var gps = document.getElementById('f-gps');
+  locBtn.addEventListener('click', function () {
+    if (!navigator.geolocation) { locStatus.textContent = 'Location is not available on this device. Please type the mile marker.'; return; }
+    locStatus.textContent = 'Finding you...';
+    navigator.geolocation.getCurrentPosition(function (p) {
+      var lat = p.coords.latitude.toFixed(5), lng = p.coords.longitude.toFixed(5);
+      gps.value = 'https://maps.google.com/?q=' + lat + ',' + lng;
+      locStatus.textContent = 'Location added: ' + lat + ', ' + lng;
+      var mm = document.getElementById('f-mm');
+      if (!mm.value.trim()) mm.value = 'GPS ' + lat + ', ' + lng;
+    }, function () {
+      locStatus.textContent = 'Could not get your location. Please type the mile marker or exit.';
+    }, { enableHighAccuracy: true, timeout: 15000 });
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = form.elements;
@@ -344,6 +393,7 @@ footer strong { color: var(--on-dark); font-family: var(--display); font-size: 2
     }
     out.innerHTML = '<strong>Preview only, nothing was sent.</strong> On the live site this request for unit ' +
       escapeHtml(f.unit.value || '(no unit)') + ' at ' + escapeHtml(f.highway.value) + ', ' + escapeHtml(f.mile.value) +
+      (f.gps.value ? ' (map: ' + escapeHtml(f.gps.value) + ')' : '') +
       ' will go to your job list and text you right away.';
   });
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
