@@ -44,3 +44,36 @@ out on purpose until the phone number is real (template in the 8xscvc IDEAS.md).
    status. Search interest spikes during storms; be the fresh result.
 9. **Google Local Services Ads**: check whether a truck-repair category is
    offered in your area. Pay-per-lead, shown above Maps results.
+
+---
+
+# Run of 2026-12-04
+
+This branch now includes everything from `claude/charming-cray-owtnn1`, plus:
+
+- **New page: `/colorado-chain-law/`.** A plain-English I-70 chain law guide
+  for truckers, with Level 1/2, the corridor and season, fines (linked to
+  CDOT), winter breakdown tips, and a call button. Drivers search this every
+  December, and it's the kind of useful local page that earns links (from
+  driver forums and Facebook groups) and brand searches, which also help
+  Maps. Linked from the homepage coverage section and added to `sitemap.xml`.
+  **Check the fine amounts against CDOT**: official pages disagree.
+
+## Note on this schedule
+
+Six runs have now produced mostly the same idea list. Further ideas won't
+help much until these blockers are fixed:
+
+1. Real phone number (replace `5550142` everywhere), real cities and
+   services, then remove the draft bar.
+2. Merge this branch and `add-jobs-and-invoices` into `main` so the site
+   goes live with a form that works.
+3. Create and verify the Google Business Profile.
+
+Consider changing this scheduled task to "build the next item from
+NEXT-IDEAS.md" instead of "find new ideas".
+
+## Next content pages to build (one a week)
+- `/i-70-truck-repair/`: exits and truck stops covered, arrival times.
+- `/gelled-diesel-help/`: cold-snap searches ("semi fuel gelled Denver").
+- `/mobile-truck-tire-repair-denver/`: the highest-intent service search.
